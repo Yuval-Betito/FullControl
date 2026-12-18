@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Test Sample</title>
+</head>
+<body>
+    <pre id="results"></pre>
+    <script src="../scripts/db.js"></script>
+    <script>
+        function test() {
+            const output = [];
+
+            try {
+                const ob = db.openCostsDB("costsdb", 1);
+
+                const result1 = ob.addCost({
+                    sum: 200, currency: "USD",
+                    category: "FOOD", description: "pizza"
+                });
+
+                const result2 = ob.addCost({
+                    sum: 400, currency: "USD",
+                    category: "CAR", description: "fuel"
+                });
+
+                if (ob) {
+                    output.push("creating db succeeded");
+                }
+
+                if (result1) {
+                    output.push("adding 1st cost item succeeded");
+                }
+
+                if (result2) {
+                    output.push("adding 2nd cost item succeeded");
+                }
+
+                const data = ob.getReport("USD");
+                output.push(data.total.sum);
+            } catch (exception) {
+                output.push(exception.message);
+            }
+
+            output.forEach((line) => console.log(line));
+            document.getElementById("results").textContent = output.join("\n");
+        }
+
+        test();
+    </script>
+</body>
+</html>
